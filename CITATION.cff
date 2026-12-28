@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use KORYXA in academic research, teaching, or quantitative risk modeling, please cite it using the metadata below."
+title: "KORYXA: Quantitative Credit Risk Simulation and Verified Data Analytics"
+type: software
+version: 0.1.0
+# date-released will be set upon the official GitHub/PyPI release tag.
+license: Apache-2.0
+repository-code: "https://github.com/koryxa-ai/koryxa"
+url: "https://github.com/koryxa-ai/koryxa"
+abstract: >-
+  An open-source, 100% local, deterministic Python library uniting quantitative
+  credit risk simulation (MERQALOR: amortization, 12-month analytical risk,
+  PD backtesting, and One-Factor Gaussian Copula portfolio loss simulation),
+  deterministic data quality and drift governance (SANA), and verified
+  statistical analytics with bilingual reporting (VERA).
+keywords:
+  - credit-risk
+  - quantitative-finance
+  - vasicek-model
+  - expected-shortfall
+  - extreme-value-theory
+  - transfer-entropy
+  - data-quality
+  - statistical-drift
+  - python
+authors:
+  - family-names: LAMADOKOU
+    given-names: Yayra Junior
+    affiliation: "KORYXA (Lomé, Togo)"

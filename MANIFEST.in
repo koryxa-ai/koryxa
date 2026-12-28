@@ -1,0 +1,13 @@
+include .gitignore
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CITATION.cff
+include CODE_OF_CONDUCT.md
+include CONTRIBUTING.md
+include SECURITY.md
+recursive-include docs *.md
+include examples/koryxa_quickstart.ipynb
+include benchmarks/run_10k_benchmark.py
+include benchmarks/run_scale_benchmark.py
+include scripts/verify_install.py

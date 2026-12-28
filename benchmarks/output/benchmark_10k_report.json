@@ -1,0 +1,705 @@
+{
+  "title": "KORYXA — 10,000 Synthetic Credits Benchmark",
+  "lang": "en",
+  "sana": {
+    "agent": "SANA",
+    "status": "ok",
+    "rows": 10000,
+    "columns": 15,
+    "missing_cells": 0,
+    "exact_duplicate_rows": 0,
+    "quality_score": 89.5,
+    "score_breakdown": [
+      {
+        "category": "outliers_mad",
+        "column": "capital",
+        "penalty": 0.7975,
+        "reason": "319 outlier(s) in 'capital' via mad.",
+        "reason_code": "outliers_mad",
+        "reason_params": {
+          "count": 319,
+          "column": "capital",
+          "method": "mad"
+        }
+      },
+      {
+        "category": "outliers_mad",
+        "column": "monthly_payment",
+        "penalty": 1.565,
+        "reason": "626 outlier(s) in 'monthly_payment' via mad.",
+        "reason_code": "outliers_mad",
+        "reason_params": {
+          "count": 626,
+          "column": "monthly_payment",
+          "method": "mad"
+        }
+      },
+      {
+        "category": "outliers_mad",
+        "column": "monthly_income",
+        "penalty": 1.7625,
+        "reason": "705 outlier(s) in 'monthly_income' via mad.",
+        "reason_code": "outliers_mad",
+        "reason_params": {
+          "count": 705,
+          "column": "monthly_income",
+          "method": "mad"
+        }
+      },
+      {
+        "category": "outliers_mad",
+        "column": "collateral_value",
+        "penalty": 0.8525,
+        "reason": "341 outlier(s) in 'collateral_value' via mad.",
+        "reason_code": "outliers_mad",
+        "reason_params": {
+          "count": 341,
+          "column": "collateral_value",
+          "method": "mad"
+        }
+      },
+      {
+        "category": "outliers_mad",
+        "column": "pd",
+        "penalty": 1.3575,
+        "reason": "543 outlier(s) in 'pd' via mad.",
+        "reason_code": "outliers_mad",
+        "reason_params": {
+          "count": 543,
+          "column": "pd",
+          "method": "mad"
+        }
+      },
+      {
+        "category": "outliers_mad",
+        "column": "ead",
+        "penalty": 0.7975,
+        "reason": "319 outlier(s) in 'ead' via mad.",
+        "reason_code": "outliers_mad",
+        "reason_params": {
+          "count": 319,
+          "column": "ead",
+          "method": "mad"
+        }
+      },
+      {
+        "category": "outliers_mad",
+        "column": "expected_loss",
+        "penalty": 3.4025,
+        "reason": "1361 outlier(s) in 'expected_loss' via mad.",
+        "reason_code": "outliers_mad",
+        "reason_params": {
+          "count": 1361,
+          "column": "expected_loss",
+          "method": "mad"
+        }
+      }
+    ],
+    "schema": [
+      {
+        "name": "loan_id",
+        "role": "identifier",
+        "dtype": "str",
+        "missing_count": 0,
+        "unique_count": 10000
+      },
+      {
+        "name": "sector",
+        "role": "dimension",
+        "dtype": "str",
+        "missing_count": 0,
+        "unique_count": 5
+      },
+      {
+        "name": "capital",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 6651
+      },
+      {
+        "name": "annual_rate",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 901
+      },
+      {
+        "name": "duration_months",
+        "role": "measure",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 6
+      },
+      {
+        "name": "monthly_payment",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 9994
+      },
+      {
+        "name": "monthly_income",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 7261
+      },
+      {
+        "name": "collateral_value",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 6262
+      },
+      {
+        "name": "dti",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 9899
+      },
+      {
+        "name": "ltv",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 7869
+      },
+      {
+        "name": "pd",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 9642
+      },
+      {
+        "name": "lgd",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 5651
+      },
+      {
+        "name": "ead",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 6651
+      },
+      {
+        "name": "expected_loss",
+        "role": "measure",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 9998
+      },
+      {
+        "name": "risk_grade",
+        "role": "dimension",
+        "dtype": "str",
+        "missing_count": 0,
+        "unique_count": 5
+      }
+    ],
+    "proposals": [
+      {
+        "category": "outliers_mad",
+        "column": "capital",
+        "severity": "medium",
+        "affected_rows": 319,
+        "method": "mad",
+        "recommendation": "winsorize_or_review_extremes"
+      },
+      {
+        "category": "outliers_mad",
+        "column": "monthly_payment",
+        "severity": "medium",
+        "affected_rows": 626,
+        "method": "mad",
+        "recommendation": "winsorize_or_review_extremes"
+      },
+      {
+        "category": "outliers_mad",
+        "column": "monthly_income",
+        "severity": "medium",
+        "affected_rows": 705,
+        "method": "mad",
+        "recommendation": "winsorize_or_review_extremes"
+      },
+      {
+        "category": "outliers_mad",
+        "column": "collateral_value",
+        "severity": "medium",
+        "affected_rows": 341,
+        "method": "mad",
+        "recommendation": "winsorize_or_review_extremes"
+      },
+      {
+        "category": "outliers_mad",
+        "column": "pd",
+        "severity": "medium",
+        "affected_rows": 543,
+        "method": "mad",
+        "recommendation": "winsorize_or_review_extremes"
+      },
+      {
+        "category": "outliers_mad",
+        "column": "ead",
+        "severity": "medium",
+        "affected_rows": 319,
+        "method": "mad",
+        "recommendation": "winsorize_or_review_extremes"
+      },
+      {
+        "category": "outliers_mad",
+        "column": "expected_loss",
+        "severity": "medium",
+        "affected_rows": 1361,
+        "method": "mad",
+        "recommendation": "winsorize_or_review_extremes"
+      }
+    ]
+  },
+  "vera": {
+    "engine": "VERA",
+    "rows": 10000,
+    "columns": 15,
+    "missing_cells": 0,
+    "data_sha256": "e389bea9aa9df4541d817640beec7aee62cfb006e318fb18c5083ba01ac6aac2",
+    "numeric_stats": {
+      "capital": {
+        "count": 10000,
+        "mean": 6171866.4,
+        "std": 4435275.812969,
+        "min": 500000.0,
+        "q1": 3174750.0,
+        "median": 5064500.0,
+        "q3": 7818500.0,
+        "max": 52618000.0,
+        "iqr": 4643750.0,
+        "mad": 2165500.0,
+        "skewness": 2.420013,
+        "kurtosis": 10.878448,
+        "outliers_mad": 319,
+        "outliers_iqr": 473
+      },
+      "annual_rate": {
+        "count": 10000,
+        "mean": 0.09977,
+        "std": 0.025856,
+        "min": 0.055,
+        "q1": 0.077675,
+        "median": 0.0996,
+        "q3": 0.122,
+        "max": 0.145,
+        "iqr": 0.044325,
+        "mad": 0.0222,
+        "skewness": 0.016612,
+        "kurtosis": -1.184754,
+        "outliers_mad": 0,
+        "outliers_iqr": 0
+      },
+      "duration_months": {
+        "count": 10000,
+        "mean": 40.2156,
+        "std": 18.847011,
+        "min": 12.0,
+        "q1": 24.0,
+        "median": 36.0,
+        "q3": 48.0,
+        "max": 84.0,
+        "iqr": 24.0,
+        "mad": 12.0,
+        "skewness": 0.660753,
+        "kurtosis": 0.067162,
+        "outliers_mad": 0,
+        "outliers_iqr": 0
+      },
+      "monthly_payment": {
+        "count": 10000,
+        "mean": 227141.930132,
+        "std": 216139.8509,
+        "min": 11179.28,
+        "q1": 97021.4375,
+        "median": 163561.93,
+        "q3": 271672.78,
+        "max": 4036419.53,
+        "iqr": 174651.3425,
+        "mad": 79132.365,
+        "skewness": 3.289136,
+        "kurtosis": 21.120947,
+        "outliers_mad": 626,
+        "outliers_iqr": 738
+      },
+      "monthly_income": {
+        "count": 10000,
+        "mean": 802633.05,
+        "std": 906434.248584,
+        "min": 29800.0,
+        "q1": 295150.0,
+        "median": 525250.0,
+        "q3": 967525.0,
+        "max": 13529100.0,
+        "iqr": 672375.0,
+        "mad": 283500.0,
+        "skewness": 4.007472,
+        "kurtosis": 26.930753,
+        "outliers_mad": 705,
+        "outliers_iqr": 720
+      },
+      "collateral_value": {
+        "count": 10000,
+        "mean": 5770000.2,
+        "std": 5766604.21909,
+        "min": 0.0,
+        "q1": 2022000.0,
+        "median": 4415000.0,
+        "q3": 7903500.0,
+        "max": 89136000.0,
+        "iqr": 5881500.0,
+        "mad": 2758500.0,
+        "skewness": 2.492428,
+        "kurtosis": 12.860181,
+        "outliers_mad": 341,
+        "outliers_iqr": 483
+      },
+      "dti": {
+        "count": 10000,
+        "mean": 0.333642,
+        "std": 0.127055,
+        "min": 0.080308,
+        "q1": 0.235805,
+        "median": 0.323816,
+        "q3": 0.420229,
+        "max": 0.749188,
+        "iqr": 0.184424,
+        "mad": 0.091915,
+        "skewness": 0.38147,
+        "kurtosis": -0.43063,
+        "outliers_mad": 0,
+        "outliers_iqr": 19
+      },
+      "ltv": {
+        "count": 10000,
+        "mean": 1.197926,
+        "std": 0.530486,
+        "min": 0.555616,
+        "q1": 0.72036,
+        "median": 1.02451,
+        "q3": 1.765744,
+        "max": 2.0,
+        "iqr": 1.045385,
+        "mad": 0.373518,
+        "skewness": 0.458295,
+        "kurtosis": -1.356299,
+        "outliers_mad": 0,
+        "outliers_iqr": 0
+      },
+      "pd": {
+        "count": 10000,
+        "mean": 0.075759,
+        "std": 0.066129,
+        "min": 0.007647,
+        "q1": 0.030233,
+        "median": 0.054331,
+        "q3": 0.097449,
+        "max": 0.538906,
+        "iqr": 0.067216,
+        "mad": 0.029121,
+        "skewness": 2.054567,
+        "kurtosis": 5.515528,
+        "outliers_mad": 543,
+        "outliers_iqr": 607
+      },
+      "lgd": {
+        "count": 10000,
+        "mean": 0.352603,
+        "std": 0.157648,
+        "min": 0.195,
+        "q1": 0.195,
+        "median": 0.316914,
+        "q3": 0.456738,
+        "max": 0.65,
+        "iqr": 0.261738,
+        "mad": 0.121914,
+        "skewness": 0.708134,
+        "kurtosis": -0.740939,
+        "outliers_mad": 0,
+        "outliers_iqr": 0
+      },
+      "ead": {
+        "count": 10000,
+        "mean": 6171866.4,
+        "std": 4435275.812969,
+        "min": 500000.0,
+        "q1": 3174750.0,
+        "median": 5064500.0,
+        "q3": 7818500.0,
+        "max": 52618000.0,
+        "iqr": 4643750.0,
+        "mad": 2165500.0,
+        "skewness": 2.420013,
+        "kurtosis": 10.878448,
+        "outliers_mad": 319,
+        "outliers_iqr": 473
+      },
+      "expected_loss": {
+        "count": 10000,
+        "mean": 203539.626979,
+        "std": 342952.845559,
+        "min": 2392.53,
+        "q1": 33367.535,
+        "median": 83932.895,
+        "q3": 225499.805,
+        "max": 6968589.41,
+        "iqr": 192132.27,
+        "mad": 62679.955,
+        "skewness": 5.415551,
+        "kurtosis": 53.68029,
+        "outliers_mad": 1361,
+        "outliers_iqr": 1010
+      }
+    },
+    "top_correlations": [
+      {
+        "col_a": "capital",
+        "col_b": "ead",
+        "n_valid": 10000,
+        "pearson_r": 1.0,
+        "spearman_rho": 1.0
+      },
+      {
+        "col_a": "ltv",
+        "col_b": "lgd",
+        "n_valid": 10000,
+        "pearson_r": 0.966581,
+        "spearman_rho": 0.985395
+      },
+      {
+        "col_a": "monthly_payment",
+        "col_b": "monthly_income",
+        "n_valid": 10000,
+        "pearson_r": 0.841258,
+        "spearman_rho": 0.87434
+      },
+      {
+        "col_a": "capital",
+        "col_b": "monthly_payment",
+        "n_valid": 10000,
+        "pearson_r": 0.735732,
+        "spearman_rho": 0.813808
+      },
+      {
+        "col_a": "monthly_payment",
+        "col_b": "ead",
+        "n_valid": 10000,
+        "pearson_r": 0.735732,
+        "spearman_rho": 0.813808
+      },
+      {
+        "col_a": "capital",
+        "col_b": "collateral_value",
+        "n_valid": 10000,
+        "pearson_r": 0.703519,
+        "spearman_rho": 0.608928
+      },
+      {
+        "col_a": "collateral_value",
+        "col_b": "ead",
+        "n_valid": 10000,
+        "pearson_r": 0.703519,
+        "spearman_rho": 0.608928
+      },
+      {
+        "col_a": "pd",
+        "col_b": "expected_loss",
+        "n_valid": 10000,
+        "pearson_r": 0.68127,
+        "spearman_rho": 0.827926
+      },
+      {
+        "col_a": "dti",
+        "col_b": "pd",
+        "n_valid": 10000,
+        "pearson_r": 0.672369,
+        "spearman_rho": 0.70673
+      },
+      {
+        "col_a": "capital",
+        "col_b": "monthly_income",
+        "n_valid": 10000,
+        "pearson_r": 0.62409,
+        "spearman_rho": 0.714362
+      }
+    ],
+    "correlation_matrix": {
+      "variables": [
+        "capital",
+        "ead",
+        "ltv",
+        "lgd",
+        "monthly_payment",
+        "monthly_income"
+      ],
+      "matrix": [
+        [
+          1.0,
+          1.0,
+          0.003481,
+          0.005414,
+          0.735732,
+          0.62409
+        ],
+        [
+          1.0,
+          1.0,
+          0.003481,
+          0.005414,
+          0.735732,
+          0.62409
+        ],
+        [
+          0.003481,
+          0.003481,
+          1.0,
+          0.966581,
+          -0.00366,
+          -0.000585
+        ],
+        [
+          0.005414,
+          0.005414,
+          0.966581,
+          1.0,
+          -0.004548,
+          -0.002843
+        ],
+        [
+          0.735732,
+          0.735732,
+          -0.00366,
+          -0.004548,
+          1.0,
+          0.841258
+        ],
+        [
+          0.62409,
+          0.62409,
+          -0.000585,
+          -0.002843,
+          0.841258,
+          1.0
+        ]
+      ]
+    }
+  },
+  "grade_distribution": {
+    "A": 1091,
+    "B": 3544,
+    "C": 3578,
+    "D": 1487,
+    "E": 300
+  },
+  "chart_summaries": [
+    {
+      "column": "capital",
+      "n_observations": 10000,
+      "sample_size": 5000,
+      "min": 500000.0,
+      "q1": 3203750.0,
+      "median": 5057000.0,
+      "q3": 7772250.0,
+      "max": 51918000.0,
+      "whisker_low": 500000.0,
+      "whisker_high": 14625000.0,
+      "histogram_edges": [
+        500000.0,
+        3713625.0,
+        6927250.0,
+        10140875.0,
+        13354500.0,
+        16568125.0,
+        19781750.0,
+        22995375.0,
+        26209000.0,
+        29422625.0,
+        32636250.0,
+        35849875.0,
+        39063500.0,
+        42277125.0,
+        45490750.0,
+        48704375.0,
+        51918000.0
+      ],
+      "histogram_counts": [
+        1625,
+        1803,
+        896,
+        381,
+        162,
+        63,
+        22,
+        24,
+        12,
+        2,
+        4,
+        2,
+        2,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "column": "annual_rate",
+      "n_observations": 10000,
+      "sample_size": 5000,
+      "min": 0.055,
+      "q1": 0.078,
+      "median": 0.0998,
+      "q3": 0.122625,
+      "max": 0.145,
+      "whisker_low": 0.055,
+      "whisker_high": 0.145,
+      "histogram_edges": [
+        0.055,
+        0.060625,
+        0.06625,
+        0.071875,
+        0.0775,
+        0.083125,
+        0.08875,
+        0.094375,
+        0.1,
+        0.105625,
+        0.11125,
+        0.116875,
+        0.1225,
+        0.128125,
+        0.13375,
+        0.139375,
+        0.145
+      ],
+      "histogram_counts": [
+        302,
+        299,
+        323,
+        295,
+        326,
+        333,
+        306,
+        325,
+        303,
+        301,
+        304,
+        321,
+        324,
+        276,
+        328,
+        334
+      ]
+    }
+  ],
+  "report_sha256": "8bf8bfabdd08f4497dba0268a23aaf711b8f612826aa4764f12cec85354c9dfe"
+}

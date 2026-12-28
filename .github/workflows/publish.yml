@@ -1,0 +1,87 @@
+name: Publish KORYXA to PyPI (Trusted Publishing)
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-tag:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Git tag matches pyproject.toml version
+        id: check
+        run: |
+          python -c "import os, tomllib; v = tomllib.load(open('pyproject.toml', 'rb'))['project']['version']; tag = os.environ['GITHUB_REF_NAME']; assert tag == f'v{v}', f'Tag {tag!r} does not match pyproject version v{v}'; open(os.environ['GITHUB_OUTPUT'], 'a').write(f'version={v}\n')"
+
+  ci:
+    needs: [verify-tag]
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: [verify-tag, ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and verify release artifacts for tagged version
+        env:
+          EXPECTED_VERSION: ${{ needs.verify-tag.outputs.version }}
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          version = os.environ["EXPECTED_VERSION"]
+          expected = {f"koryxa-{version}-py3-none-any.whl", f"koryxa-{version}.tar.gz"}
+          entries = list(Path("dist").iterdir())
+          actual = {entry.name for entry in entries}
+          if actual != expected or any(p.is_symlink() or not p.is_file() for p in entries):
+              raise SystemExit(f"Expected exactly {sorted(expected)}, found {sorted(actual)}")
+          PY
+          twine check --strict dist/*
+      - name: Generate build provenance attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "dist/*"
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: koryxa-dist
+          path: dist/
+
+  publish-pypi:
+    needs: [build]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/koryxa
+    permissions:
+      id-token: write
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: koryxa-dist
+          path: dist/
+      - name: Publish via PyPI Trusted Publishing (OIDC)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true

@@ -1,0 +1,88 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "seed": 2026,
+  "repeats": 3,
+  "operations_measured": [
+    "Merqalor.generate_synthetic_cohort",
+    "Sana.diagnose",
+    "Vera.analyze"
+  ],
+  "volumes": [
+    {
+      "n_credits": 10000,
+      "generation_s": 0.1364,
+      "sana_diagnose_s": 0.0405,
+      "vera_analyze_s": 0.5588,
+      "total_s": 0.7358,
+      "peak_tracemalloc_mb": 4.66,
+      "process_peak_rss_mb": 129.1,
+      "sana_score": 89.5,
+      "data_sha256": "e389bea9aa9df4541d817640beec7aee62cfb006e318fb18c5083ba01ac6aac2",
+      "repeats": 3,
+      "median_total_s": 0.7501,
+      "min_total_s": 0.7358,
+      "max_total_s": 0.7575
+    },
+    {
+      "n_credits": 100000,
+      "generation_s": 1.3173,
+      "sana_diagnose_s": 0.2732,
+      "vera_analyze_s": 2.3403,
+      "total_s": 3.9308,
+      "peak_tracemalloc_mb": 45.56,
+      "process_peak_rss_mb": 190.61,
+      "sana_score": 89.0,
+      "data_sha256": "c74ceca68becfa4260e25e9e16be7546c46ce092840ee19fbe8afc5c34f319df",
+      "repeats": 3,
+      "median_total_s": 3.8844,
+      "min_total_s": 3.8595,
+      "max_total_s": 3.9308
+    },
+    {
+      "n_credits": 1000000,
+      "generation_s": 13.0786,
+      "sana_diagnose_s": 3.2244,
+      "vera_analyze_s": 23.828,
+      "total_s": 40.131,
+      "peak_tracemalloc_mb": 454.05,
+      "process_peak_rss_mb": 792.22,
+      "sana_score": 88.9,
+      "data_sha256": "3ff74e1cb640089aaf0643aca93130181b841cf1f0aa5f3c78651e9824af5247",
+      "repeats": 3,
+      "median_total_s": 40.3828,
+      "min_total_s": 40.131,
+      "max_total_s": 40.6402
+    }
+  ],
+  "specialized": {
+    "portfolio_copula": {
+      "n_loans": 1000,
+      "n_simulations": 10000,
+      "asset_correlation": 0.15,
+      "var_quantile": 0.99,
+      "duration_s": 0.1573,
+      "analytical_expected_loss": 212061772.84,
+      "portfolio_var": 667754043.57,
+      "portfolio_expected_shortfall": 764373422.75
+    },
+    "evt_diagnostics": {
+      "n_observations": 1000,
+      "threshold_quantiles": [
+        0.85,
+        0.9
+      ],
+      "n_gof_bootstrap": 99,
+      "duration_s": 7.0742,
+      "recommended_threshold_quantile": 0.9,
+      "xi_stability_std": 0.047293
+    }
+  },
+  "final_process_peak_rss_mb": 792.22
+}
