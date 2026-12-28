@@ -3,7 +3,7 @@ message: "If you use KORYXA in academic research, teaching, or quantitative risk
 title: "KORYXA: Quantitative Credit Risk Simulation and Verified Data Analytics"
 type: software
 version: 0.1.0
-# date-released will be set upon the official GitHub/PyPI release tag.
+date-released: "2026-12-28"
 license: Apache-2.0
 repository-code: "https://github.com/koryxa-ai/koryxa"
 url: "https://github.com/koryxa-ai/koryxa"

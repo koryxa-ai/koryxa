@@ -94,7 +94,9 @@ def test_open_source_governance_and_scientific_docs_present() -> None:
     assert "cff-version: 1.2.0" in cff
     assert "license: Apache-2.0" in cff
     assert "version: 0.1.0" in cff
-    assert "date-released:" not in cff  # synchronized with Unreleased CHANGELOG
+    assert 'date-released: "2026-12-28"' in cff
+    changelog = (PACKAGE_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert "## [0.1.0] — 2026-12-28" in changelog
 
 
 def test_quickstart_jupyter_notebook_is_valid_and_executes_cleanly() -> None:
